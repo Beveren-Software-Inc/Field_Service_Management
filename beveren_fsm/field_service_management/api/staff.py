@@ -176,7 +176,9 @@ def _company_currency(company):
 
 
 def _due_date(posting=None):
-	days = cint(frappe.db.get_single_value("Field Service Management Settings", "default_due_date_after") or 10)
+	days = cint(
+		frappe.db.get_single_value("Field Service Management Settings", "default_due_date_after") or 10
+	)
 	return add_days(posting or today(), days)
 
 
@@ -192,7 +194,13 @@ def _apply_defaults(doctype, payload):
 	payload.setdefault("company", company)
 	if doctype in SERIES and not payload.get("naming_series"):
 		payload["naming_series"] = SERIES[doctype]
-	if doctype in {"Service Request", "Service Quotation", "Service Order", "Service Appointment", "Repair Order"}:
+	if doctype in {
+		"Service Request",
+		"Service Quotation",
+		"Service Order",
+		"Service Appointment",
+		"Repair Order",
+	}:
 		payload.setdefault("posting_date", today())
 	if doctype in {"Service Request", "Service Quotation", "Service Order"}:
 		payload.setdefault("due_date", _due_date(payload.get("posting_date")))
@@ -529,7 +537,9 @@ def convert_quotation(name):
 	if quote.docstatus == 0:
 		quote.submit()
 	_check_doctype("Service Order", "create")
-	from beveren_fsm.field_service_management.doctype.service_order.service_order import make_order_from_quote
+	from beveren_fsm.field_service_management.doctype.service_order.service_order import (
+		make_order_from_quote,
+	)
 
 	mapped = make_order_from_quote(name)
 	_selling_ready(mapped)
