@@ -1,8 +1,5 @@
-
-"use client";
-
-import SchedulePage from "../pages/schedule/schedule";
+import StaffApp from "../pages/staff/staff-app";
 
 export default function Page() {
-  return <SchedulePage />;
+  return <StaffApp />;
 }
