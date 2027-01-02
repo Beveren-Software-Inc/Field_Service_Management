@@ -29,7 +29,7 @@
    "icon": "calendar-days",
    "indent": 0,
    "keep_closed": 0,
-   "label": "Dispatch Board",
+   "label": "Field Service app",
    "link_type": "URL",
    "open_in_new_tab": 0,
    "show_arrow": 0,
@@ -320,7 +320,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-11-07 22:10:00",
+ "modified": "2027-01-01 22:10:00.000000",
  "modified_by": "Administrator",
  "module": "Field Service Management",
  "name": "Field Service Management",

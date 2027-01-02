@@ -43,6 +43,7 @@ export interface StaffLookups {
   skills: Array<{ name: string; skill?: string }>;
   employees: Array<{ name: string; employee_name?: string }>;
   suppliers: Array<{ name: string; supplier_name?: string }>;
+  service_orders: Array<{ name: string; customer?: string; status?: string }>;
 }
 
 export type StaffDoc = Record<string, unknown> & { name?: string; doctype?: string; docstatus?: number };

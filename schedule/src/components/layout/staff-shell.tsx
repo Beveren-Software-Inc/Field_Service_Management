@@ -2,6 +2,7 @@ import {
   CalendarDays,
   ClipboardList,
   FileText,
+  ExternalLink,
   Hammer,
   LayoutDashboard,
   MapPinned,
@@ -88,9 +89,16 @@ export function StaffShell({
             </div>
           ))}
         </nav>
-        <div className="border-t border-white/10 px-4 py-3 text-xs text-slate-300">
-          <p className="truncate font-medium text-white">{boot?.full_name || boot?.user || "Signed in"}</p>
-          <p className="truncate">{boot?.time_zone || ""}</p>
+        <div className="border-t border-white/10 px-3 py-3">
+          <a
+            href="/desk/service"
+            className="mb-3 flex items-center justify-center gap-2 rounded-lg bg-white/10 px-3 py-2 text-sm font-medium text-white hover:bg-white/20"
+          >
+            <ExternalLink className="h-4 w-4" />
+            Open desk
+          </a>
+          <p className="truncate px-1 text-xs font-medium text-white">{boot?.full_name || boot?.user || "Signed in"}</p>
+          <p className="truncate px-1 text-xs text-slate-300">{boot?.time_zone || ""}</p>
         </div>
       </aside>
       <main className="flex min-w-0 flex-1 flex-col overflow-hidden">{children}</main>

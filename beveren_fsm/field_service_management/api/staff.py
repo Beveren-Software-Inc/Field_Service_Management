@@ -214,6 +214,10 @@ def _apply_defaults(doctype, payload):
 		payload.setdefault("status", "Unassigned")
 	if doctype == "Service Technician":
 		payload.setdefault("active", 1)
+	if doctype == "Repair Order":
+		payload.setdefault("warranty_amc_status", "Out of Warranty")
+		if payload.get("service_order") and not payload.get("customer"):
+			payload["customer"] = frappe.db.get_value("Service Order", payload["service_order"], "customer")
 	return payload
 
 
@@ -366,6 +370,13 @@ def lookups():
 		)
 		if frappe.db.exists("DocType", "Supplier")
 		else [],
+		"service_orders": frappe.get_all(
+			"Service Order",
+			fields=["name", "customer", "status"],
+			filters={"docstatus": ["!=", 2]},
+			order_by="modified desc",
+			limit_page_length=200,
+		),
 	}
 
 

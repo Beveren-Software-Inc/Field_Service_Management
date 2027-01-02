@@ -13,7 +13,7 @@
    "label": "Service Appointment By Status"
   }
  ],
- "content": "[{\"id\": \"fsmcard01\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Requests\", \"col\": 3}}, {\"id\": \"fsmcard02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Orders\", \"col\": 3}}, {\"id\": \"fsmcard03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Scheduled Appointments\", \"col\": 3}}, {\"id\": \"fsmcard04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unbilled Appointments\", \"col\": 3}}, {\"id\": \"fsmchart1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Service Requests by Status\", \"col\": 4}}, {\"id\": \"fsmchart2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Service Order by Status\", \"col\": 4}}, {\"id\": \"fsmchart3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Service Appointment By Status\", \"col\": 4}}, {\"id\": \"fsmhead01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Your Shortcuts</span>\", \"col\": 12}}, {\"id\": \"fsmsc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Dispatch Board\", \"col\": 3}}, {\"id\": \"fsmsc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Request\", \"col\": 3}}, {\"id\": \"fsmsc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Quotation\", \"col\": 3}}, {\"id\": \"fsmsc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Order\", \"col\": 3}}, {\"id\": \"fsmsc05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Appointment\", \"col\": 3}}, {\"id\": \"fsmsc06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Technician\", \"col\": 3}}, {\"id\": \"fsmsc07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Team\", \"col\": 3}}, {\"id\": \"fsmsc08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Repair Order\", \"col\": 3}}, {\"id\": \"fsmlinkA\", \"type\": \"card\", \"data\": {\"card_name\": \"Service Flow\", \"col\": 4}}, {\"id\": \"fsmlinkB\", \"type\": \"card\", \"data\": {\"card_name\": \"People\", \"col\": 4}}, {\"id\": \"fsmlinkC\", \"type\": \"card\", \"data\": {\"card_name\": \"Repairs and Contracts\", \"col\": 4}}, {\"id\": \"fsmlinkD\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
+ "content": "[{\"id\": \"fsmcard01\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Requests\", \"col\": 3}}, {\"id\": \"fsmcard02\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Open Orders\", \"col\": 3}}, {\"id\": \"fsmcard03\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Scheduled Appointments\", \"col\": 3}}, {\"id\": \"fsmcard04\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unbilled Appointments\", \"col\": 3}}, {\"id\": \"fsmchart1\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Service Requests by Status\", \"col\": 4}}, {\"id\": \"fsmchart2\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Service Order by Status\", \"col\": 4}}, {\"id\": \"fsmchart3\", \"type\": \"chart\", \"data\": {\"chart_name\": \"Service Appointment By Status\", \"col\": 4}}, {\"id\": \"fsmhead01\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Your Shortcuts</span>\", \"col\": 12}}, {\"id\": \"fsmsc01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Field Service app\", \"col\": 3}}, {\"id\": \"fsmsc02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Request\", \"col\": 3}}, {\"id\": \"fsmsc03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Quotation\", \"col\": 3}}, {\"id\": \"fsmsc04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Order\", \"col\": 3}}, {\"id\": \"fsmsc05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Appointment\", \"col\": 3}}, {\"id\": \"fsmsc06\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Technician\", \"col\": 3}}, {\"id\": \"fsmsc07\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Service Team\", \"col\": 3}}, {\"id\": \"fsmsc08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Repair Order\", \"col\": 3}}, {\"id\": \"fsmlinkA\", \"type\": \"card\", \"data\": {\"card_name\": \"Service Flow\", \"col\": 4}}, {\"id\": \"fsmlinkB\", \"type\": \"card\", \"data\": {\"card_name\": \"People\", \"col\": 4}}, {\"id\": \"fsmlinkC\", \"type\": \"card\", \"data\": {\"card_name\": \"Repairs and Contracts\", \"col\": 4}}, {\"id\": \"fsmlinkD\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}]",
  "creation": "2025-03-04 12:44:19.754540",
  "custom_blocks": [],
  "docstatus": 0,
@@ -233,7 +233,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-11-07 22:15:00.000000",
+ "modified": "2027-01-01 22:10:00.000000",
  "modified_by": "Administrator",
  "module": "Field Service Management",
  "name": "Service",
@@ -265,7 +265,7 @@
   {
    "color": "Blue",
    "doc_view": "List",
-   "label": "Dispatch Board",
+   "label": "Field Service app",
    "type": "URL",
    "url": "/schedule"
   },

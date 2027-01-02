@@ -19,13 +19,14 @@ import {
 import { todayKey } from "../../lib/company-time";
 
 type FieldKind = "text" | "textarea" | "select" | "date" | "datetime" | "number" | "check" | "items" | "skills" | "members";
+type LookupKey = keyof StaffLookups;
 
 interface FieldSpec {
   key: string;
   label: string;
   kind?: FieldKind;
   options?: string[];
-  lookup?: keyof StaffLookups;
+  lookup?: LookupKey;
   required?: boolean;
 }
 
@@ -62,7 +63,7 @@ const MODULES: Record<string, ModuleSpec> = {
       { key: "priority", label: "Priority", kind: "select", options: ["Low", "Medium", "High", "Critical"] },
       { key: "customer_address", label: "Service address", kind: "select", lookup: "addresses" },
       { key: "customer_contact", label: "Contact", kind: "select", lookup: "contacts" },
-      { key: "item_code", label: "Service item", kind: "select", lookup: "items" },
+      { key: "item_code", label: "Service item", kind: "select", lookup: "items", required: true },
       { key: "preferred_date_1", label: "Preferred date", kind: "date" },
       { key: "preferred_time", label: "Preferred window", kind: "select", options: ["Anytime", "Morning", "Afternoon", "Evening"] },
       { key: "due_date", label: "Due date", kind: "date" },
@@ -130,7 +131,7 @@ const MODULES: Record<string, ModuleSpec> = {
     ],
     fields: [
       { key: "customer", label: "Customer", kind: "select", lookup: "customers", required: true },
-      { key: "service_order", label: "Service order" },
+      { key: "service_order", label: "Service order", kind: "select", lookup: "service_orders" },
       { key: "service_type", label: "Service type", kind: "select", lookup: "service_types" },
       { key: "scheduled_start_datetime", label: "Start", kind: "datetime", required: true },
       { key: "scheduled_finish_datetime", label: "Finish", kind: "datetime", required: true },
@@ -210,7 +211,7 @@ const MODULES: Record<string, ModuleSpec> = {
       { key: "status", label: "Status" },
     ],
     fields: [
-      { key: "service_order", label: "Service order", required: true },
+      { key: "service_order", label: "Service order", kind: "select", lookup: "service_orders", required: true },
       { key: "customer", label: "Customer", kind: "select", lookup: "customers" },
       { key: "supplier", label: "Repair vendor", kind: "select", lookup: "suppliers", required: true },
       { key: "item_code", label: "Item", kind: "select", lookup: "items", required: true },
@@ -372,7 +373,14 @@ function emptyDoc(spec: ModuleSpec, lookups: StaffLookups | null): StaffDoc {
     doc.items = [{ item_code: lookups?.items[0]?.name || "", qty: 1, rate: lookups?.items[0]?.standard_rate || 0 }];
   }
   if (spec.doctype === "Service Technician") doc.active = 1;
-  if (spec.doctype === "Repair Order") doc.warranty_amc_status = "Out of Warranty";
+  if (spec.doctype === "Repair Order") {
+    doc.warranty_amc_status = "Out of Warranty";
+    doc.repair_status = "Pending";
+    doc.service_order = lookups?.service_orders[0]?.name || "";
+    doc.customer = lookups?.service_orders[0]?.customer || lookups?.customers[0]?.name || "";
+    doc.supplier = lookups?.suppliers[0]?.name || "";
+    doc.item_code = lookups?.items[0]?.name || "";
+  }
   return doc;
 }
 
@@ -416,7 +424,15 @@ function RecordDrawer({
     });
   }, [form.customer, form.party_name, lookups]);
 
-  const setField = (key: string, value: unknown) => setForm((current) => ({ ...current, [key]: value }));
+  const setField = (key: string, value: unknown) =>
+    setForm((current) => {
+      const next = { ...current, [key]: value };
+      if (key === "service_order" && spec.doctype === "Repair Order") {
+        const order = lookups?.service_orders.find((row) => row.name === value);
+        if (order?.customer) next.customer = order.customer;
+      }
+      return next;
+    });
 
   const save = async () => {
     setBusy(true);
@@ -702,5 +718,11 @@ function lookupOptions(
   if (lookup === "teams") return lookups.teams.map((row) => ({ value: row.name, label: row.team_name || row.name }));
   if (lookup === "employees") return lookups.employees.map((row) => ({ value: row.name, label: row.employee_name || row.name }));
   if (lookup === "suppliers") return lookups.suppliers.map((row) => ({ value: row.name, label: row.supplier_name || row.name }));
+  if (lookup === "service_orders") {
+    return (lookups.service_orders || []).map((row) => ({
+      value: row.name,
+      label: row.customer ? `${row.name} · ${row.customer}` : row.name,
+    }));
+  }
   return [];
 }

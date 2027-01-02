@@ -72,7 +72,16 @@ fixtures = [
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/beveren_fsm/css/beveren_fsm.css"
-# app_include_js = "/assets/beveren_fsm/js/beveren_fsm.js"
+app_include_js = "/assets/beveren_fsm/js/desk_switch.js"
+
+standard_navbar_items = [
+	{
+		"item_label": "Field Service app",
+		"item_type": "Route",
+		"route": "/schedule",
+		"is_standard": 1,
+	}
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/beveren_fsm/css/beveren_fsm.css"
